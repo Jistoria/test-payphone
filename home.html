@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPhone - Pasarela de Pago</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="8" fill="#FF6B35"/>
+                    <path d="M20 10C14.48 10 10 14.48 10 20C10 25.52 14.48 30 20 30C25.52 30 30 25.52 30 20C30 14.48 25.52 10 20 10ZM20 25C16.69 25 14 22.31 14 19C14 15.69 16.69 13 20 13C23.31 13 26 15.69 26 19C26 22.31 23.31 25 20 25Z" fill="white"/>
+                </svg>
+                <h1>PayPhone</h1>
+            </div>
+            <span class="badge">Modo Prueba</span>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>🛒 Realizar un Pago</h2>
+                <p>Completa el formulario para procesar tu pago de forma segura con PayPhone</p>
+            </div>
+
+            <form id="paymentForm" action="prepare.php" method="POST" class="payment-form">
+                <div class="form-section">
+                    <h3>📋 Información del Cliente</h3>
+                    
+                    <div class="form-group">
+                        <label for="clientName">
+                            <span class="label-text">Nombre Completo</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="clientName" 
+                            name="clientName" 
+                            placeholder="Ej: Juan Pérez García"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientEmail">
+                            <span class="label-text">Correo Electrónico</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="clientEmail" 
+                            name="clientEmail" 
+                            placeholder="correo@ejemplo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientPhone">
+                            <span class="label-text">Teléfono</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="clientPhone" 
+                            name="clientPhone" 
+                            placeholder="0999999999"
+                            pattern="[0-9]{10}"
+                            required
+                        >
+                        <small>Ingresa 10 dígitos sin espacios ni guiones</small>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💰 Detalles del Pago</h3>
+                    
+                    <div class="form-group">
+                        <label for="amount">
+                            <span class="label-text">Monto a Pagar (USD)</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            id="amount" 
+                            name="amount" 
+                            placeholder="0.00"
+                            min="1"
+                            step="0.01"
+                            value="10.00"
+                            required
+                        >
+                        <small>Monto mínimo: $1.00 USD</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reference">
+                            <span class="label-text">Referencia</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="reference" 
+                            name="reference" 
+                            placeholder="Número de orden o referencia"
+                            value=""
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">
+                            <span class="label-text">Descripción</span>
+                        </label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            placeholder="Describe el motivo del pago"
+                            rows="3"
+                        >Compra de productos</textarea>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <h3>📊 Resumen del Pago</h3>
+                    <div class="summary-item">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$10.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>IVA (12%):</span>
+                        <span id="tax">$1.20</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total a Pagar:</span>
+                        <span id="total">$11.20</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-icon">💳</span>
+                        <span class="btn-text">Proceder al Pago</span>
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">Limpiar</span>
+                    </button>
+                </div>
+
+                <div class="security-info">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 1L3 3V7C3 10.55 5.84 13.74 9 14C12.16 13.74 15 10.55 15 7V3L8 1Z"/>
+                    </svg>
+                    <span>Pago seguro procesado por PayPhone</span>
+                </div>
+            </form>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h4>Seguro</h4>
+                    <p>Tus datos están protegidos con encriptación SSL</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h4>Rápido</h4>
+                    <p>Procesa pagos en segundos</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✅</div>
+                    <h4>Confiable</h4>
+                    <p>Respaldado por PayPhone</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 PayPhone Test Application</p>
+            <p><a href="logs.php">Ver Historial de Transacciones</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Calcular totales automáticamente
+        const amountInput = document.getElementById('amount');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const totalEl = document.getElementById('total');
+
+        function updateTotals() {
+            const amount = parseFloat(amountInput.value) || 0;
+            const tax = amount * 0.12;
+            const total = amount + tax;
+
+            subtotalEl.textContent = '$' + amount.toFixed(2);
+            taxEl.textContent = '$' + tax.toFixed(2);
+            totalEl.textContent = '$' + total.toFixed(2);
+        }
+
+        amountInput.addEventListener('input', updateTotals);
+
+        // Validación del formulario
+        const form = document.getElementById('paymentForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            // Calcular el total con IVA y enviarlo en el campo amount
+            const baseAmount = parseFloat(amountInput.value) || 0;
+            const totalWithTax = baseAmount + (baseAmount * 0.12);
+            
+            // Actualizar el valor del input con el total
+            amountInput.value = totalWithTax.toFixed(2);
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="btn-icon">⏳</span><span class="btn-text">Procesando...</span>';
+        });
+
+        // Auto-generar referencia si está vacía
+        document.getElementById('reference').value = 'REF-' + Date.now();
+    </script>
+</body>
+</html>
