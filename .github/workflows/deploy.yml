@@ -1,55 +1,59 @@
-name: Docker CI/CD Pipeline
+name: 🚀 Docker CI/CD Pipeline
 
+# Se ejecuta al hacer push en la rama main
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch: # Permite ejecutarlo manualmente si hace falta
 
 jobs:
-  # FASE 1: INTEGRACIÓN CONTINUA (CI)
+  # TRABAJO 1: Integración Continua (Test)
   test:
-    name: Test de Sintaxis PHP
+    name: 🧪 Test de Sintaxis PHP
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          
       - name: Check Syntax
+        # Busca todos los archivos .php y verifica que no tengan errores de sintaxis
         run: find . -name "*.php" ! -path "./vendor/*" -exec php -l {} \;
 
-  # FASE 2: DESPLIEGUE CONTINUO (CD)
+  # TRABAJO 2: Despliegue Continuo (Deploy)
   deploy:
-    name: Desplegar en VPS (Docker)
-    needs: test
+    name: 📦 Desplegar en VPS (Docker)
+    needs: test # Solo corre si el test pasa
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      # Paso 1: Copiar los archivos al VPS
-      - name: Copiar archivos via SCP
+      # Paso 1: Copiar los archivos al VPS usando SCP
+      - name: 📂 Copiar archivos via SCP
         uses: appleboy/scp-action@master
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
+          password: ${{ secrets.VPS_PASSWORD }} # Usamos la contraseña
+          port: ${{ secrets.VPS_PORT }}         # El puerto 2222
           source: "."
-          target: "/var/www/payphone-app" # Carpeta en tu VPS
+          target: "/var/www/payphone-app"
+          rm: false # No borra la carpeta, solo sobrescribe archivos
 
-      # Paso 2: Conectar por SSH y reconstruir el contenedor
-      - name: Construir y Desplegar Docker
+      # Paso 2: Conectar por SSH y reconstruir Docker
+      - name: 🐳 Construir y Desplegar Docker
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
+          password: ${{ secrets.VPS_PASSWORD }} # Usamos la contraseña
+          port: ${{ secrets.VPS_PORT }}         # El puerto 2222
           script: |
             cd /var/www/payphone-app
-            # Crear archivo .env si no existe (usando variables de entorno si quieres)
-            # O asumiendo que ya lo subiste manualmente una vez.
-            
-            # Construir y levantar contenedores en segundo plano
-            docker compose up -d --build
-            
-            # Limpiar imágenes viejas para no llenar el disco
+            # Levantar contenedores (construyendo de nuevo)
+            docker compose up -d --build --remove-orphans
+            # Limpiar imágenes antiguas para no llenar el disco
             docker system prune -f

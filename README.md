@@ -1,6 +1,6 @@
 # 💳 PayPhone - Aplicación de Prueba de Pagos# 🛒 PayPhone - Aplicación de Prueba de Pagos
 
-
+# test
 
 Aplicación web completa para integración con la pasarela de pago **PayPhone**. Incluye formulario de pago, procesamiento de transacciones, confirmación y sistema de logs.Aplicación web sencilla para realizar pruebas de integración con la pasarela de pago **PayPhone**. Desarrollada en PHP puro, permite ejecutar transacciones en modo prueba y recibir respuestas del API.
 
