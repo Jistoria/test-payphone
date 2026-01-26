@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: payphone-app
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      # Persistencia: Que los logs no se borren al reiniciar
+      - ./logs:/var/www/html/logs
+      # Opcional: Montar el .env si quieres cambiar config sin reconstruir
+      - ./.env:/var/www/html/.env
