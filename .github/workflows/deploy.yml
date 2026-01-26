@@ -53,6 +53,12 @@ jobs:
           port: ${{ secrets.VPS_PORT }}         # El puerto 2222
           script: |
             cd /var/www/payphone-app
+            
+            # Asegurar que existe la carpeta logs y tiene permisos totales
+            # Esto evita el error "Permission denied" al montar el volumen en Docker
+            mkdir -p logs
+            chmod 777 logs
+
             # Levantar contenedores (construyendo de nuevo)
             docker compose up -d --build --remove-orphans
             # Limpiar imágenes antiguas para no llenar el disco
