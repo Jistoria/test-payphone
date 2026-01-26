@@ -4,7 +4,7 @@ services:
     container_name: payphone-app
     restart: always
     ports:
-      - "80:80"
+      - "127.0.0.1:9000:80"
     volumes:
       # Persistencia: Que los logs no se borren al reiniciar
       - ./logs:/var/www/html/logs
