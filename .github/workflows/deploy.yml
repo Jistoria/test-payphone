@@ -57,7 +57,8 @@ jobs:
             # Asegurar que existe la carpeta logs y tiene permisos totales
             # Esto evita el error "Permission denied" al montar el volumen en Docker
             mkdir -p logs
-            chmod 777 logs
+            # Usamos sudo por si la carpeta fue creada con otro usuario (root) previamente
+            echo "${{ secrets.VPS_PASSWORD }}" | sudo -S chmod -R 777 logs
 
             # Levantar contenedores (construyendo de nuevo)
             docker compose up -d --build --remove-orphans
