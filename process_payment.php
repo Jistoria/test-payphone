@@ -118,7 +118,7 @@ if (isset($confirmData['statusCode'])) {
             color: white;
         }
         .result-header.success {
-            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            background: linear-gradient(135deg, #27ae60, #cc7a2e);
         }
         .result-header.error {
             background: linear-gradient(135deg, #c0392b, #e74c3c);
@@ -161,7 +161,7 @@ if (isset($confirmData['statusCode'])) {
             display: flex;
             justify-content: space-between;
             padding: 10px 0;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid #69b5c9;
         }
         .info-row:last-child {
             border-bottom: none;
