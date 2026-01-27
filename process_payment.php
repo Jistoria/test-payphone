@@ -109,7 +109,7 @@ if (isset($confirmData['statusCode'])) {
             margin: 50px auto;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 40px rgba(168, 11, 11, 0.1);
             overflow: hidden;
         }
         .result-header {
