@@ -52,7 +52,7 @@ body {
 }
 
 .logo h1 {
-    color: var(--dark);
+    color: var(--warning);
     font-size: 28px;
     font-weight: 700;
 }
